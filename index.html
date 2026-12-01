@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="nazirplay: لعبة برا السالفة الجماعية على جوال واحد.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nazirplay | برا السالفة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="logo" id="logoBtn" aria-label="الرجوع للواجهة الرئيسية">nazir<b>play</b></button>
+    <div class="actions">
+      <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">⚙️</button>
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">🌓</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <main class="screen" id="home">
+    <section class="hero">
+      <h1>برا السالفة</h1>
+      <p>الكل يعرف الكلمة إلا واحد. اكتشفوه قبل ما يكتشف السالفة.</p>
+    </section>
+
+    <section class="block">
+      <h2>اختر القسم</h2>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <section class="block">
+      <h2>اللاعبين</h2>
+      <div class="add-row">
+        <input id="nameInput" type="text" maxlength="16" placeholder="اكتب اسم اللاعب" autocomplete="off" aria-label="اسم اللاعب">
+        <button class="btn small" id="addBtn">أضف</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="hint" id="countHint"></div>
+      <div class="error" id="homeError" role="alert"></div>
+    </section>
+
+    <div class="stack">
+      <button class="btn ghost" id="resumeBtn" hidden>كمّل الجولة الحالية</button>
+      <button class="btn" id="startBtn">ابدأ الجولة</button>
+    </div>
+
+    <details>
+      <summary>طريقة اللعب</summary>
+      <ol>
+        <li>مرّروا الجوال، وكل لاعب يشوف بطاقته لحاله.</li>
+        <li>واحد منكم بطاقته تقول إنه برا السالفة، والباقي يشوفون الكلمة.</li>
+        <li>اللعبة تحدد مين يسأل مين، وتقترح سؤال يناسب الكلمة بدون ما يكشفها.</li>
+        <li>صوّتوا على اللي تشكّون فيه، وبعدها يحاول اللي برا السالفة يخمّن الكلمة.</li>
+        <li>النقاط: صوت صحيح = نقطة، هروب اللي برا السالفة = نقطتين، تخمينه الصحيح = نقطة.</li>
+      </ol>
+      <p><button class="linkish" id="resetScores">تصفير النقاط</button></p>
+    </details>
+  </main>
+
+  <!-- SETTINGS -->
+  <main class="screen" id="settings" hidden>
+    <div class="set-head">
+      <h2><button class="h-btn" id="secretLink">الإعدادات</button></h2>
+      <button class="btn small ghost" id="settingsBack">رجوع</button>
+    </div>
+    <p class="hint" style="margin-top:0">عدّل كلمات أي قسم: اكتب فوق الكلمة لتغييرها، أو احذفها، أو أضف جديدة. التعديلات تنحفظ تلقائياً على هذا الجهاز.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="add-row">
+      <input id="wordInput" type="text" maxlength="30" placeholder="أضف كلمة جديدة" autocomplete="off" aria-label="كلمة جديدة">
+      <select id="tagSelect" aria-label="نوع الكلمة"></select>
+      <button class="btn small" id="addWordBtn">أضف</button>
+    </div>
+    <div class="error" id="setError" role="alert"></div>
+    <div class="hint" id="wordCount"></div>
+    <div class="w-list" id="wList"></div>
+    <p style="margin-top:20px"><button class="linkish" id="restoreBtn">استرجاع كلمات هذا القسم الأصلية</button></p>
+  </main>
+
+  <!-- SECRET -->
+  <main class="screen" id="secret" hidden>
+    <div class="set-head">
+      <h2>كشف الجولة</h2>
+      <button class="btn small ghost" id="secretBack">رجوع</button>
+    </div>
+    <div class="spy" id="spy"></div>
+    <p class="hint" style="text-align:center;margin-top:18px">هذي الصفحة لها رابط خاص: أضف <bdi dir="ltr">#kashf</bdi> لآخر رابط اللعبة وافتحه في نافذة ثانية. تتحدث لحالها مع كل جولة جديدة.</p>
+  </main>
+
+  <!-- REVEAL -->
+  <main class="screen" id="reveal" hidden>
+    <div class="step" id="revealStep"></div>
+    <div class="pass">
+      <div class="lbl">مرّر الجوال إلى</div>
+      <div class="who display" id="revealName"></div>
+    </div>
+    <div class="card-scene">
+      <button class="card" id="card" aria-label="اضغط لرؤية بطاقتك">
+        <div class="face front">
+          <div class="mark">؟</div>
+          <div class="tap">اضغط لرؤية بطاقتك</div>
+        </div>
+        <div class="face back" id="cardBack"></div>
+      </button>
+    </div>
+    <div class="stack">
+      <button class="btn" id="hideBtn" disabled>أخفِ البطاقة ومرّر الجوال</button>
+    </div>
+  </main>
+
+  <!-- QUESTIONS -->
+  <main class="screen" id="questions" hidden>
+    <div class="step" id="qStep"></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="duel pop" id="duel"></div>
+    <div class="suggest">
+      <div class="lbl"><span>سؤال يناسب الكلمة، أو اسأل من عندك</span><button class="linkish" id="newSuggest">غيّره</button></div>
+      <div class="txt" id="suggestTxt"></div>
+    </div>
+    <div class="timer" id="timer"><div class="track"><div class="fill" id="timerFill"></div></div><div class="t" id="timerTxt"></div></div>
+    <div class="stack">
+      <button class="btn ghost" id="nextQ">السؤال التالي</button>
+      <button class="btn" id="toVote">ابدأ التصويت</button>
+    </div>
+  </main>
+
+  <!-- VOTE -->
+  <main class="screen" id="vote" hidden>
+    <div class="step" id="voteStep"></div>
+    <div class="pass">
+      <div class="lbl">دور التصويت عند</div>
+      <div class="who display" id="voterName"></div>
+    </div>
+    <p class="hint" style="text-align:center;margin-bottom:14px">مين تتوقع إنه برا السالفة؟</p>
+    <div class="grid-btns" id="voteOptions"></div>
+  </main>
+
+  <!-- RESULT -->
+  <main class="screen" id="result" hidden>
+    <div class="verdict pop" id="verdict"></div>
+    <section class="block">
+      <h2>الأصوات</h2>
+      <div class="bars" id="bars"></div>
+    </section>
+    <section class="block" id="guessBlock">
+      <h2 id="guessTitle"></h2>
+      <div class="grid-btns" id="guessOptions"></div>
+    </section>
+    <section class="block" id="scoreBlock" hidden>
+      <div class="verdict" id="wordReveal"></div>
+      <h2 style="margin-top:22px">النقاط</h2>
+      <div class="score-list" id="scores"></div>
+      <div class="stack">
+        <button class="btn" id="againBtn">جولة جديدة</button>
+        <button class="btn ghost" id="homeBtn">غيّر القسم أو اللاعبين</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
